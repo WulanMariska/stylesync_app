@@ -1,16 +1,54 @@
-# stylesync_app
+# StyleSync App
 
-A new Flutter project.
+## Deskripsi Aplikasi
+StyleSync App adalah aplikasi Flutter sederhana bertema fashion outfit recommendation. 
+Aplikasi ini dibuat untuk memenuhi tugas UTS Mobile Programming dengan menerapkan login validation, navigation, state management, dan dashboard outfit modern.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Fitur Aplikasi
+- Login Screen
+  - Validasi email dan password
+  - Show / hide password
+  - Loading indicator
+  - Snackbar success dan error
 
-A few resources to get you started if this is your first Flutter project:
+- Forgot Password Screen
+  - Validasi format email
+  - Loading state
+  - Snackbar reset password
+  - Navigasi kembali ke login
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Dashboard Screen
+  - Menampilkan data user login
+  - ListView.builder dengan 10 dummy outfit
+  - Card styling modern
+  - Bottom Navigation Bar
+  - Logout menggunakan Navigator.pushAndRemoveUntil
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+
+## Cara run 
+flutter pub get	-> ambil/install dependency
+flutter run	-> menjalankan aplikasi
+
+
+## Screenshot Aplikasi
+
+### Login Screen
+![Login Screen](assets/screenshots/login.png)
+
+### Forgot Password Screen
+![Forgot Password Screen](assets/screenshots/forgot.png)
+
+### Dashboard Screen
+![Dashboard Screen](assets/screenshots/dashboard.png)
+
+## Struktur Folder
+```text
+lib/
+ ┣ screens/
+ ┣ widgets/
+ ┣ models/
+ ┗ utils/
