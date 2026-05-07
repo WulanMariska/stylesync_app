@@ -36,14 +36,12 @@ flutter run	-> menjalankan aplikasi
 
 ## Screenshot Aplikasi
 
-### Login Screen
 ![Login Screen](assets/screenshots/login.png)
 
-### Forgot Password Screen
 ![Forgot Password Screen](assets/screenshots/forgot.png)
 
-### Dashboard Screen
 ![Dashboard Screen](assets/screenshots/dashboard.png)
+
 
 ## Struktur Folder
 ```text
