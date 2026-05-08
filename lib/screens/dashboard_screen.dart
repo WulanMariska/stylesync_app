@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+
+// Import halaman login untuk navigasi logout
 import 'login_screen.dart';
 
+// StatelessWidget digunakan karena dashboard
+// tidak memiliki perubahan state utama
 class DashboardScreen extends StatelessWidget {
+  // Constructor
   DashboardScreen({super.key});
 
+  // List data dummy outfit
+  // Menggunakan List<Map<String, String>>
   final List<Map<String, String>> outfitList = [
     {
       'title': 'Casual Outfit',
@@ -59,12 +66,23 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Scaffold sebagai struktur dasar halaman
     return Scaffold(
+      // Background halaman
       backgroundColor: const Color(0xFFF8F5F2),
+
+      // AppBar bagian atas aplikasi
       appBar: AppBar(
+        // Warna AppBar
         backgroundColor: const Color(0xFFF8F5F2),
+
+        // Menghilangkan shadow AppBar
         elevation: 0,
+
+        // Judul di tengah
         centerTitle: true,
+
+        // Judul aplikasi
         title: const Text(
           'StyleSync',
           style: TextStyle(
@@ -72,14 +90,24 @@ class DashboardScreen extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
+
+        // Action button di AppBar
         actions: [
+          // Tombol logout
           IconButton(
             onPressed: () {
+              // Navigasi logout
+              // pushAndRemoveUntil digunakan
+              // agar user tidak bisa kembali
+              // ke dashboard setelah logout
               Navigator.pushAndRemoveUntil(
                 context,
+
                 MaterialPageRoute(
                   builder: (context) => const LoginScreen(),
                 ),
+
+                // Menghapus semua route sebelumnya
                 (route) => false,
               );
             },
@@ -90,24 +118,39 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
+
       body: SafeArea(
+        // Center untuk menempatkan widget di tengah
         child: Center(
+          // Container untuk mengatur ukuran dan padding
           child: Container(
             width: 390,
+
             padding: const EdgeInsets.symmetric(
               horizontal: 20,
             ),
+
+            // Column untuk menyusun widget vertikal
             child: Column(
               children: [
+                // Card welcome user
                 Card(
+                  // Shadow card
                   elevation: 5,
+
+                  // Rounded corner card
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
+
                   child: Padding(
+                    // Padding isi card
                     padding: const EdgeInsets.all(20),
+
+                    // Row untuk susunan horizontal
                     child: Row(
                       children: [
+                        // Container icon profile
                         Container(
                           width: 60,
                           height: 60,
@@ -121,11 +164,15 @@ class DashboardScreen extends StatelessWidget {
                             size: 32,
                           ),
                         ),
+
                         const SizedBox(width: 16),
+
+                        // Expanded agar text fleksibel
                         const Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Text welcome user
                               Text(
                                 'Welcome, admin@test.com✨',
                                 style: TextStyle(
@@ -133,7 +180,10 @@ class DashboardScreen extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
+
                               SizedBox(height: 6),
+
+                              // Subtitle welcome
                               Text(
                                 'Discover your perfect outfit today',
                                 style: TextStyle(
@@ -147,43 +197,73 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+
                 const SizedBox(height: 20),
+
+                // Expanded agar ListView
+                // mengisi sisa ruang layar
                 Expanded(
+                  // ListView.builder untuk
+                  // menampilkan list outfit
                   child: ListView.builder(
+                    // Jumlah item list
                     itemCount: outfitList.length,
+
+                    // Builder item list
                     itemBuilder: (context, index) {
+                      // Card setiap outfit
                       return Card(
+                        // Shadow card
                         elevation: 4,
+
+                        // Margin bawah card
                         margin: const EdgeInsets.only(
                           bottom: 16,
                         ),
+
+                        // Rounded corner card
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
                         ),
+
                         child: Padding(
                           padding: const EdgeInsets.all(18),
+
+                          // Row isi card
                           child: Row(
                             children: [
+                              // Container gambar outfit
                               Container(
                                 width: 55,
                                 height: 55,
+
                                 decoration: BoxDecoration(
                                   color: const Color(0xFF1E1E1E),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
+
+                                // ClipRRect agar gambar rounded
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(14),
+
+                                  // Menampilkan gambar asset
                                   child: Image.asset(
+                                    // Mengambil image dari list
                                     outfitList[index]['image']!,
+
                                     fit: BoxFit.cover,
                                   ),
                                 ),
                               ),
+
                               const SizedBox(width: 16),
+
+                              // Expanded agar text fleksibel
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    // Title outfit
                                     Text(
                                       outfitList[index]['title']!,
                                       style: const TextStyle(
@@ -191,7 +271,10 @@ class DashboardScreen extends StatelessWidget {
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
+
                                     const SizedBox(height: 5),
+
+                                    // Subtitle outfit
                                     Text(
                                       outfitList[index]['subtitle']!,
                                       style: const TextStyle(
@@ -213,9 +296,16 @@ class DashboardScreen extends StatelessWidget {
           ),
         ),
       ),
+
+      // Bottom Navigation Bar
       bottomNavigationBar: BottomNavigationBar(
+        // Item aktif pertama
         currentIndex: 0,
+
+        // Warna item aktif
         selectedItemColor: const Color(0xFF1E1E1E),
+
+        // List item navigation
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
